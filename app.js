@@ -1,10 +1,9 @@
-/* ===== Каталог работ: чтобы добавить ролик, добавь строку сюда ===== */
+/* ===== Каталог работ: чтобы добавить ролик, добавь строку в WORKS ===== */
 const CATS = [
-  {id:'all',      name:'Все'},
-  {id:'realty',   name:'Недвижимость', info:'Видеотуры по квартирам из обычных фотографий: без выезда, оператора и дрона. Для Авито, ЦИАН, рилсов и сайта.', price:'от <em>5 000 ₽</em> за видеотур'},
   {id:'real',     name:'Реализм',      info:'Ролики, которые выглядят как настоящая съёмка: короткие фильмы, тизеры и вирусные видео.'},
   {id:'cartoons', name:'Мультфильмы',  info:'Короткие 3D-мультфильмы с героями и историей: для соцсетей, брендов и поздравлений.'},
-  {id:'ads',      name:'Реклама',      info:'Рекламные ролики для товаров и брендов без студии, актёров и съёмочной группы.'}
+  {id:'ads',      name:'Реклама',      info:'Рекламные ролики для товаров и брендов без студии, актёров и съёмочной группы.'},
+  {id:'realty',   name:'Недвижимость', info:'Видеотуры по квартирам из обычных фотографий: без выезда, оператора и дрона. Для Авито, ЦИАН, рилсов и сайта.', price:'от <em>5 000 ₽</em> за видеотур'}
 ];
 const WORKS = [
   {cat:'realty', title:'Клубный дом на Фонтанке', meta:'16:9, 1 мин', src:'v/fontanka.mp4', poster:'v/fontanka.jpg', w:16, h:9},
@@ -30,54 +29,61 @@ const WORKS = [
 
 const tabsEl=document.getElementById('tabs'), sheet=document.getElementById('sheet'), info=document.getElementById('catinfo');
 const playSvg='<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
+const zoomSvg='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v5h5v2H7v5H5V7H0V5h5z"/></svg>';
+const hoverOK = matchMedia('(hover:hover)').matches;
 
 CATS.forEach(c=>{
-  const n = c.id==='all' ? WORKS.length : WORKS.filter(w=>w.cat===c.id).length;
   const b=document.createElement('button');
   b.className='tab'; b.setAttribute('role','tab'); b.dataset.id=c.id;
-  b.innerHTML=c.name+'<sup>'+n+'</sup>';
+  b.innerHTML=c.name+'<sup>'+WORKS.filter(w=>w.cat===c.id).length+'</sup>';
   b.addEventListener('click',()=>select(c.id,true));
   tabsEl.appendChild(b);
 });
 
-WORKS.forEach((w,i)=>{
-  const el=document.createElement(w.ph?'div':'button');
-  el.className='item'+(w.ph?' ph':'')+(w.h>w.w?' v':'');
-  el.dataset.cat=w.cat;
-  el.style.setProperty('--r',(w.w/w.h).toFixed(4));
-  el.style.setProperty('--ar',w.w+' / '+w.h);
-  if(w.ph){
-    el.innerHTML='<div class="frame">Место для ролика<br>'+w.ph+'</div><div class="cap"><b>'+w.ph+'</b><span>скоро</span></div>';
-  }else{
-    el.type='button';
-    el.setAttribute('aria-label','Открыть: '+w.title);
-    el.innerHTML='<div class="frame"><img src="'+(w.poster||w.img)+'" alt="" loading="lazy">'+
-      (w.src?'<video muted loop playsinline preload="none" src="'+w.src+'"></video>':'')+
-      '<span class="play">'+(w.src?playSvg:'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v5h5v2H7v5H5V7H0V5h5z"/></svg>')+'</span></div>'+
-      '<div class="cap"><b>'+w.title+'</b><span>'+w.meta+'</span></div>';
-    const v=el.querySelector('video');
-    if(v && matchMedia('(hover:hover)').matches){
-      el.addEventListener('mouseenter',()=>{v.play().then(()=>el.classList.add('playing')).catch(()=>{})});
-      el.addEventListener('mouseleave',()=>{v.pause();el.classList.remove('playing')});
-    }
-    el.addEventListener('click',()=>openLb(w));
+function card(w){
+  const el=document.createElement('button');
+  el.type='button'; el.className='item'+(w.img?' doc':'');
+  el.setAttribute('aria-label','Открыть: '+w.title);
+  el.innerHTML='<div class="frame"><img src="'+(w.poster||w.img)+'" alt="" loading="lazy">'+
+    (w.src?'<video muted loop playsinline preload="none" src="'+w.src+'"></video>':'')+
+    '<span class="play">'+(w.src?playSvg:zoomSvg)+'</span></div>'+
+    '<div class="cap"><b>'+w.title+'</b><span>'+w.meta+'</span></div>';
+  const v=el.querySelector('video');
+  if(v && hoverOK){
+    el.addEventListener('mouseenter',()=>{v.play().then(()=>el.classList.add('playing')).catch(()=>{})});
+    el.addEventListener('mouseleave',()=>{v.pause();el.classList.remove('playing')});
   }
-  sheet.appendChild(el);
-});
+  el.addEventListener('click',()=>openLb(w));
+  return el;
+}
+
+function render(id){
+  sheet.innerHTML='';
+  const list=WORKS.filter(w=>w.cat===id);
+  const hor=list.filter(w=>w.w>w.h), ver=list.filter(w=>w.w<=w.h);
+  const groups=[[hor,'h','Горизонтальные, 16:9'],[ver,'v','Вертикальные, 9:16']].filter(g=>g[0].length);
+  groups.forEach(([arr,cls,label])=>{
+    const g=document.createElement('div'); g.className='group';
+    if(groups.length>1){ const l=document.createElement('p'); l.className='glabel'; l.textContent=label; g.appendChild(l); }
+    const grid=document.createElement('div'); grid.className='grid '+cls;
+    arr.forEach(w=>grid.appendChild(card(w)));
+    g.appendChild(grid); sheet.appendChild(g);
+  });
+}
 
 function select(id,fromClick){
-  if(!CATS.some(c=>c.id===id)) id='all';
+  if(!CATS.some(c=>c.id===id)) id=CATS[0].id;
   tabsEl.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.id===id));
-  sheet.querySelectorAll('.item').forEach(it=>{it.hidden = !(id==='all'||it.dataset.cat===id)});
-  const c=CATS.find(c=>c.id===id);
-  info.innerHTML = c.info ? '<p>'+c.info+'</p>'+(c.price?'<div class="price">'+c.price+'</div>':'') : '<p>Все работы по направлениям. Выберите вкладку, чтобы оставить только нужное.</p>';
   const act=tabsEl.querySelector('[aria-selected="true"]'); if(act) tabsEl.scrollLeft = act.offsetLeft - 12;
-  if(fromClick){ try{ history.replaceState(null,'', id==='all' ? location.pathname : '#'+id); }catch(e){} }
+  const c=CATS.find(c=>c.id===id);
+  info.innerHTML='<p>'+c.info+'</p>'+(c.price?'<div class="price">'+c.price+'</div>':'');
+  render(id);
+  if(fromClick){ try{ history.replaceState(null,'','#'+id); }catch(e){} }
 }
 function fromHash(){
   const h=(location.hash||'').slice(1);
   if(CATS.some(c=>c.id===h)){ select(h); document.getElementById('works').scrollIntoView(); }
-  else select('all');
+  else select(CATS[0].id);
 }
 document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();select(a.dataset.tab,true);document.getElementById('works').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));
 window.addEventListener('hashchange',fromHash);
@@ -94,14 +100,3 @@ function closeLb(){ lbm.innerHTML=''; if(lb.close) lb.close(); else lb.removeAtt
 document.getElementById('lbx').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{ if(e.target===lb || e.target.classList.contains('lb')) closeLb(); });
 lb.addEventListener('close',()=>{ lbm.innerHTML=''; });
-
-/* таймкод в шапке */
-const reel=document.getElementById('reel'), tc=document.getElementById('tc');
-const pad=n=>String(n).padStart(2,'0');
-let t0=performance.now();
-function tick(){
-  const s=(performance.now()-t0)/1000;
-  tc.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(Math.floor(s)%60)+':'+pad(Math.floor((s%1)*25));
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tick);
-}
-tick();
