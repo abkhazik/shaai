@@ -102,4 +102,4 @@ lb.addEventListener('click',e=>{ if(e.target===lb || e.target.classList.contains
 lb.addEventListener('close',()=>{ lbm.innerHTML=''; });
 
 /* отзывы: открыть скрин целиком */
-document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>openLb({img:b.dataset.img,title:'Переписка с клиентом',meta:b.dataset.cap})));
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>openLb({img:b.dataset.img,title:'Переписка с клиентом',meta:''})));
