@@ -1,0 +1,8 @@
+.doc{max-width:760px}
+.doc h1{font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.045em;color:var(--ink);margin:40px 0 10px}
+.doc .upd{color:var(--mute);font-size:15px;margin-bottom:28px}
+.doc h2{font-size:24px;letter-spacing:-.03em;margin:34px 0 10px}
+.doc p{margin-bottom:12px;max-width:68ch}
+.doc p a{color:var(--blue)}
+.doc{padding-bottom:80px}
+.doc nav .btn{padding:12px 20px;font-size:15px}
