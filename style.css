@@ -141,6 +141,15 @@ dialog::backdrop{background:rgba(9,6,18,.94)}
 .lb .x{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .lb .x:hover{background:rgba(255,255,255,.24)}
 
+/* reviews teaser + page */
+.revteaser{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--rad-xl);padding:clamp(28px,4vw,48px);overflow:hidden;transition:border-color .25s}
+.revteaser:hover{border-color:rgba(255,79,203,.5)}
+.revteaser p{color:var(--text);margin:14px 0 26px;max-width:420px}
+.rt-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.rt-pics img{width:100%;height:240px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line)}
+.rt-pics img:nth-child(2){margin-top:28px}
+.sub-top{padding-top:40px}
+.h2{font-weight:700;font-size:clamp(38px,5.4vw,72px);line-height:.95;letter-spacing:-.045em;color:#fff}
 /* reviews */
 .headnote{color:var(--mute);font-size:15px;max-width:360px}
 .revs{columns:3 300px;column-gap:20px}
@@ -149,6 +158,8 @@ dialog::backdrop{background:rgba(9,6,18,.94)}
 .shot:hover img{transform:scale(1.02)}
 @media (max-width:900px){
   .revs{columns:1}
+  .revteaser{grid-template-columns:1fr}
+  .rt-pics img{height:160px}
   .headnote{margin-top:-6px}
 
   .wrap{padding:0 16px}

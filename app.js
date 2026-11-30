@@ -101,5 +101,3 @@ document.getElementById('lbx').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{ if(e.target===lb || e.target.classList.contains('lb')) closeLb(); });
 lb.addEventListener('close',()=>{ lbm.innerHTML=''; });
 
-/* отзывы: открыть скрин целиком */
-document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>openLb({img:b.dataset.img,title:'Переписка с клиентом',meta:''})));
