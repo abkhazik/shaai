@@ -6,6 +6,7 @@ const CATS = [
   {id:'realty',   name:'Недвижимость', info:'Видеотуры по квартирам из обычных фотографий: без выезда, оператора и дрона. Для Авито, ЦИАН, рилсов и сайта.', price:'от <em>5 000 ₽</em> за видеотур'}
 ];
 const WORKS = [
+  {cat:'real', title:'Новогоднее поздравление для Матвея', meta:'16:9, 1 мин 43 сек', src:'v/matvey.mp4', poster:'v/matvey.jpg', w:16, h:9},
   {cat:'realty', title:'Клубный дом на Фонтанке', meta:'16:9, 1 мин', src:'v/fontanka.mp4', poster:'v/fontanka.jpg', w:16, h:9},
   {cat:'realty', title:'Квартира на Спортивной', meta:'16:9, 1 мин', src:'v/sport.mp4', poster:'v/sport.jpg', w:16, h:9},
   {cat:'realty', title:'Дизайн-проект «Неоклассика»', meta:'9:16, 30 сек', src:'v/neoklassika.mp4', poster:'v/neoklassika.jpg', w:9, h:16},
